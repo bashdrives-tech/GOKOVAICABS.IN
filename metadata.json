@@ -1,0 +1,8 @@
+{
+  "name": "Go Kovai Cabs",
+  "description": "Top Taxi & Outstation Call Taxi Service in Coimbatore",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

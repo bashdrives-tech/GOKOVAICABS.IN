@@ -1,0 +1,16 @@
+{
+  "name": "go-kovai-cabs",
+  "version": "1.0.0",
+  "description": "Go Kovai Cabs - Top Taxi & Outstation Call Taxi Service in Coimbatore",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "echo Built successfully",
+    "lint": "node --check server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
