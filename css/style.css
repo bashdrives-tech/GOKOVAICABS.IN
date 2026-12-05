@@ -1,51 +1,5 @@
-/* Go Kovai Cabs - Master Stylesheet with Red & White Theme */
-:root, [data-theme="red-white"], [data-theme="clean-light"], [data-theme="bright-gold"] {
-    --bg-dark: #f8fafc;
-    --bg-card: #ffffff;
-    --bg-card-hover: #fef2f2;
-    --bg-header: rgba(255, 255, 255, 0.98);
-    --bg-hero-grad: linear-gradient(135deg, #ffffff 0%, #fff1f2 40%, #f8fafc 100%);
-    --primary-gold: #dc2626;
-    --primary-gold-hover: #b91c1c;
-    --primary-green: #16a34a;
-    --btn-gold-text: #ffffff;
-    --text-white: #0f172a;
-    --text-grey: #475569;
-    --text-light: #1e293b;
-    --border-card: #e2e8f0;
-    --border-gold: rgba(220, 38, 38, 0.35);
-    --input-bg: #ffffff;
-    --input-text: #0f172a;
-    --input-border: #cbd5e1;
-    --shadow-card: 0 10px 30px rgba(220, 38, 38, 0.08);
-    --tag-bg: rgba(220, 38, 38, 0.08);
-    --theme-name: "Crisp Red & White";
-}
-
-[data-theme="crimson-dark"], [data-theme="gold-navy"] {
-    --bg-dark: #0a0a0c;
-    --bg-card: #141419;
-    --bg-card-hover: #1c1d24;
-    --bg-header: rgba(10, 10, 12, 0.96);
-    --bg-hero-grad: radial-gradient(circle at center, rgba(50, 10, 15, 0.9), #0a0a0c);
-    --primary-gold: #ef4444;
-    --primary-gold-hover: #f87171;
-    --primary-green: #22c55e;
-    --btn-gold-text: #ffffff;
-    --text-white: #ffffff;
-    --text-grey: #9ca3af;
-    --text-light: #e5e7eb;
-    --border-card: #27272a;
-    --border-gold: rgba(239, 68, 68, 0.35);
-    --input-bg: #18181b;
-    --input-text: #ffffff;
-    --input-border: #3f3f46;
-    --shadow-card: 0 10px 30px rgba(0,0,0,0.6);
-    --tag-bg: rgba(239, 68, 68, 0.14);
-    --theme-name: "Midnight Crimson (Dark)";
-}
-
-[data-theme="taxi-yellow"] {
+/* Go Kovai Cabs - Master Stylesheet (Taxi Yellow Theme) */
+:root, [data-theme="taxi-yellow"] {
     --bg-dark: #0b0d10;
     --bg-card: #15181e;
     --bg-card-hover: #20242d;
@@ -66,52 +20,6 @@
     --shadow-card: 0 10px 30px rgba(0,0,0,0.6);
     --tag-bg: rgba(250, 204, 21, 0.15);
     --theme-name: "Taxi Cab Yellow";
-}
-
-[data-theme="emerald-gold"] {
-    --bg-dark: #03140c;
-    --bg-card: #092417;
-    --bg-card-hover: #0f3522;
-    --bg-header: rgba(3, 20, 12, 0.96);
-    --bg-hero-grad: radial-gradient(circle at center, rgba(12, 50, 32, 0.9), #03140c);
-    --primary-gold: #10b981;
-    --primary-gold-hover: #34d399;
-    --primary-green: #10b981;
-    --btn-gold-text: #03140c;
-    --text-white: #ffffff;
-    --text-grey: #9ca3af;
-    --text-light: #e5e7eb;
-    --border-card: #133f2a;
-    --border-gold: rgba(16, 185, 129, 0.4);
-    --input-bg: #092417;
-    --input-text: #ffffff;
-    --input-border: #165237;
-    --shadow-card: 0 10px 30px rgba(0,0,0,0.6);
-    --tag-bg: rgba(16, 185, 129, 0.15);
-    --theme-name: "Nilgiri Emerald & White";
-}
-
-[data-theme="sapphire-blue"] {
-    --bg-dark: #060e20;
-    --bg-card: #0e1b38;
-    --bg-card-hover: #152750;
-    --bg-header: rgba(6, 14, 32, 0.96);
-    --bg-hero-grad: radial-gradient(circle at center, rgba(16, 40, 90, 0.9), #060e20);
-    --primary-gold: #38bdf8;
-    --primary-gold-hover: #7dd3fc;
-    --primary-green: #34d399;
-    --btn-gold-text: #060e20;
-    --text-white: #ffffff;
-    --text-grey: #93c5fd;
-    --text-light: #f0f9ff;
-    --border-card: #1e3a8a;
-    --border-gold: rgba(56, 189, 248, 0.4);
-    --input-bg: #0b1730;
-    --input-text: #ffffff;
-    --input-border: #1e3a8a;
-    --shadow-card: 0 10px 30px rgba(0,0,0,0.6);
-    --tag-bg: rgba(56, 189, 248, 0.15);
-    --theme-name: "Sapphire Executive";
 }
 
 * {
@@ -338,7 +246,7 @@ h1, h2, h3, h4, .font-serif {
 .btn-gold:hover {
     background: var(--primary-gold-hover);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35);
+    box-shadow: 0 6px 20px rgba(250, 204, 21, 0.35);
 }
 
 .btn-green {
@@ -1072,9 +980,9 @@ input:focus, select:focus {
 }
 
 @keyframes cta-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
-    70% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7); }
+    70% { box-shadow: 0 0 0 14px rgba(250, 204, 21, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(250, 204, 21, 0); }
 }
 
 @keyframes status-blink {
@@ -1380,7 +1288,7 @@ input:focus, select:focus {
     background: var(--tag-bg);
     color: var(--primary-gold);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2);
+    box-shadow: 0 4px 12px rgba(250, 204, 21, 0.2);
 }
 
 .preset-chip .dist-tag {

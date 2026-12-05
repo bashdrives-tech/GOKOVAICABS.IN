@@ -57,59 +57,6 @@
             <a href="/fleet.html">Our Fleet</a>
             <a href="/blog.html">Blog</a>
             <a href="/contact.html">Contact Us</a>
-
-            <!-- Theme Switcher Widget -->
-            <div class="theme-switcher-widget" id="themeWidget">
-                <button class="theme-widget-toggle" onclick="toggleThemeBar(event)" title="Change Team Color Theme">
-                    <i class="fas fa-palette"></i>
-                    <span id="currentThemeLabel">Crisp Red & White</span>
-                    <i class="fas fa-chevron-down" style="font-size: 0.65rem;"></i>
-                </button>
-                <div class="theme-options-panel" id="themePanel">
-                    <div class="theme-panel-header">
-                        <strong>Choose Team Color Scheme</strong>
-                        <small>Click to preview theme live</small>
-                    </div>
-                    <div class="theme-grid">
-                        <button class="theme-btn" data-set-theme="red-white" onclick="setTheme('red-white')">
-                            <span class="theme-swatch" style="background: linear-gradient(135deg, #dc2626 50%, #ffffff 50%); border: 1px solid #dc2626;"></span>
-                            <div class="theme-btn-info">
-                                <span class="theme-title">1. Crisp Red & White</span>
-                                <span class="theme-desc">Classic Red Taxi Modern Theme</span>
-                            </div>
-                        </button>
-                        <button class="theme-btn" data-set-theme="crimson-dark" onclick="setTheme('crimson-dark')">
-                            <span class="theme-swatch" style="background: linear-gradient(135deg, #ef4444 50%, #0a0a0c 50%); border: 1px solid #ef4444;"></span>
-                            <div class="theme-btn-info">
-                                <span class="theme-title">2. Midnight Crimson</span>
-                                <span class="theme-desc">Obsidian & Bold Red (Dark)</span>
-                            </div>
-                        </button>
-                        <button class="theme-btn" data-set-theme="taxi-yellow" onclick="setTheme('taxi-yellow')">
-                            <span class="theme-swatch" style="background: linear-gradient(135deg, #facc15 50%, #0b0d10 50%); border: 1px solid #facc15;"></span>
-                            <div class="theme-btn-info">
-                                <span class="theme-title">3. Taxi Yellow</span>
-                                <span class="theme-desc">Obsidian & Cab Yellow</span>
-                            </div>
-                        </button>
-                        <button class="theme-btn" data-set-theme="emerald-gold" onclick="setTheme('emerald-gold')">
-                            <span class="theme-swatch" style="background: linear-gradient(135deg, #10b981 50%, #03140c 50%); border: 1px solid #10b981;"></span>
-                            <div class="theme-btn-info">
-                                <span class="theme-title">4. Nilgiri Emerald</span>
-                                <span class="theme-desc">Hill Station Forest</span>
-                            </div>
-                        </button>
-                        <button class="theme-btn" data-set-theme="sapphire-blue" onclick="setTheme('sapphire-blue')">
-                            <span class="theme-swatch" style="background: linear-gradient(135deg, #38bdf8 50%, #060e20 50%); border: 1px solid #38bdf8;"></span>
-                            <div class="theme-btn-info">
-                                <span class="theme-title">5. Sapphire Blue</span>
-                                <span class="theme-desc">Executive Corporate</span>
-                            </div>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
             <a href="tel:+919791918800" onclick="return gtag_report_conversion(this.href);" class="header-cta-btn"><i class="fas fa-phone-alt"></i> 9791918800</a>
         </nav>
         <button class="mobile-menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
@@ -159,8 +106,8 @@
 
         <div class="stats-row">
             <div class="stat-box"><span>24/7</span><br><small>Availability</small></div>
-            <div class="stat-box"><span>₹14/KM</span><br><small>Starting Fare</small></div>
-            <div class="stat-box"><span>50,000+</span><br><small>Happy Trips</small></div>
+            <div class="stat-box"><span>₹19/KM</span><br><small>Starting Fare</small></div>
+            <div class="stat-box"><span>0%</span><br><small>Surge Pricing</small></div>
             <div class="stat-box"><span>4.8 ★</span><br><small>Google Rating</small></div>
         </div>
     </div>
@@ -210,8 +157,8 @@
             <input type="number" id="manualKm" placeholder="e.g. 15 or 160">
             
             <div id="oneway-options">
-                <label><input type="radio" name="tripType" value="oneway" checked> One Way Drop</label>
-                <label><input type="radio" name="tripType" value="round"> Round Trip</label>
+                <label><input type="radio" name="tripType" value="oneway" checked> One Way Drop (Min 130 KM)</label>
+                <label><input type="radio" name="tripType" value="round"> Round Trip (Min 250 KM • ₹1/KM Less)</label>
             </div>
             
             <div id="tour-dropdown-container">
@@ -248,58 +195,6 @@
     </div>
 </section>
 
-<!-- Interactive Team Color Schemes Showcase Section -->
-<section class="section" style="padding: 25px 0;">
-    <div class="container">
-        <div class="theme-showcase-section">
-            <h2 class="section-title center-title" style="margin-bottom:6px;"><i class="fas fa-palette text-gold"></i> Compare Team Color Schemes & Brand Themes</h2>
-            <p class="section-subtitle text-center" style="margin-bottom:15px;">Click any color palette option below to preview the website live in that style:</p>
-            
-            <div class="theme-swatch-cards">
-                <button class="theme-btn" data-set-theme="red-white" onclick="setTheme('red-white')">
-                    <span class="theme-swatch" style="background: linear-gradient(135deg, #dc2626 50%, #ffffff 50%); border: 2px solid #dc2626;"></span>
-                    <div class="theme-btn-info">
-                        <span class="theme-title">1. Crisp Red & White</span>
-                        <span class="theme-desc">Classic Red Taxi Modern Theme</span>
-                    </div>
-                </button>
-
-                <button class="theme-btn" data-set-theme="crimson-dark" onclick="setTheme('crimson-dark')">
-                    <span class="theme-swatch" style="background: linear-gradient(135deg, #ef4444 50%, #0a0a0c 50%); border: 2px solid #ef4444;"></span>
-                    <div class="theme-btn-info">
-                        <span class="theme-title">2. Midnight Crimson</span>
-                        <span class="theme-desc">Obsidian & Bold Red (Dark)</span>
-                    </div>
-                </button>
-
-                <button class="theme-btn" data-set-theme="taxi-yellow" onclick="setTheme('taxi-yellow')">
-                    <span class="theme-swatch" style="background: linear-gradient(135deg, #facc15 50%, #0b0d10 50%); border: 2px solid #facc15;"></span>
-                    <div class="theme-btn-info">
-                        <span class="theme-title">3. Taxi Yellow</span>
-                        <span class="theme-desc">Obsidian & Cab Yellow</span>
-                    </div>
-                </button>
-
-                <button class="theme-btn" data-set-theme="emerald-gold" onclick="setTheme('emerald-gold')">
-                    <span class="theme-swatch" style="background: linear-gradient(135deg, #10b981 50%, #03140c 50%); border: 2px solid #10b981;"></span>
-                    <div class="theme-btn-info">
-                        <span class="theme-title">4. Nilgiri Emerald</span>
-                        <span class="theme-desc">Hill Station Forest</span>
-                    </div>
-                </button>
-
-                <button class="theme-btn" data-set-theme="sapphire-blue" onclick="setTheme('sapphire-blue')">
-                    <span class="theme-swatch" style="background: linear-gradient(135deg, #38bdf8 50%, #060e20 50%); border: 2px solid #38bdf8;"></span>
-                    <div class="theme-btn-info">
-                        <span class="theme-title">5. Sapphire Blue</span>
-                        <span class="theme-desc">Executive Corporate</span>
-                    </div>
-                </button>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- Popular Routes Section -->
 <section class="section" style="background: rgba(15, 22, 35, 0.4);">
     <div class="container">
@@ -307,12 +202,12 @@
         <p class="section-subtitle">Book fixed flat-rate intercity drops with zero return charges.</p>
         
         <div class="popular-routes-grid">
-            <a href="/oneway.html" class="route-call-pill">Coimbatore to Chennai One Way Taxi <span>From ₹14/KM ›</span></a>
-            <a href="/oneway.html" class="route-call-pill">Coimbatore to Bangalore One Way Taxi <span>From ₹14/KM ›</span></a>
-            <a href="/oneway.html" class="route-call-pill">Coimbatore to Madurai One Way Drop <span>From ₹14/KM ›</span></a>
+            <a href="/oneway.html" class="route-call-pill">Coimbatore to Chennai One Way Taxi <span>From ₹19/KM ›</span></a>
+            <a href="/oneway.html" class="route-call-pill">Coimbatore to Bangalore One Way Taxi <span>From ₹19/KM ›</span></a>
+            <a href="/oneway.html" class="route-call-pill">Coimbatore to Madurai One Way Drop <span>From ₹19/KM ›</span></a>
             <a href="/tours.html" class="route-call-pill">Coimbatore to Ooty Outstation Tour <span>Best Package ›</span></a>
-            <a href="/oneway.html" class="route-call-pill">Coimbatore to Salem Intercity Drop <span>From ₹14/KM ›</span></a>
-            <a href="/oneway.html" class="route-call-pill">Coimbatore to Trichy Outstation Cab <span>From ₹14/KM ›</span></a>
+            <a href="/oneway.html" class="route-call-pill">Coimbatore to Salem Intercity Drop <span>From ₹19/KM ›</span></a>
+            <a href="/oneway.html" class="route-call-pill">Coimbatore to Trichy Outstation Cab <span>From ₹19/KM ›</span></a>
         </div>
     </div>
 </section>
@@ -337,7 +232,7 @@
                 <div class="fleet-info">
                     <div class="fleet-title">Maruti Dzire</div>
                     <div class="fleet-desc">4 Seater Compact Sedan • AC • 2 Luggage Bags</div>
-                    <div class="fleet-badge">Rates: ₹14 / KM</div>
+                    <div class="fleet-badge">Rates: ₹19 / KM</div>
                     <a href="tel:+919791918800" onclick="return gtag_report_conversion(this.href);" class="btn btn-gold" style="padding:10px; font-size:0.85rem;"><i class="fas fa-phone-alt"></i> BOOK DZIRE</a>
                 </div>
             </div>
@@ -347,7 +242,7 @@
                 <div class="fleet-info">
                     <div class="fleet-title">Hyundai Aura</div>
                     <div class="fleet-desc">4 Seater Premium Sedan • AC • Boot Space</div>
-                    <div class="fleet-badge">Rates: ₹14 / KM</div>
+                    <div class="fleet-badge">Rates: ₹19 / KM</div>
                     <a href="tel:+919791918800" onclick="return gtag_report_conversion(this.href);" class="btn btn-gold" style="padding:10px; font-size:0.85rem;"><i class="fas fa-phone-alt"></i> BOOK AURA</a>
                 </div>
             </div>
@@ -357,7 +252,7 @@
                 <div class="fleet-info">
                     <div class="fleet-title">Toyota Etios</div>
                     <div class="fleet-desc">4 Seater Spacious Sedan • Extra Legroom</div>
-                    <div class="fleet-badge">Rates: ₹14 / KM</div>
+                    <div class="fleet-badge">Rates: ₹19 / KM</div>
                     <a href="tel:+919791918800" onclick="return gtag_report_conversion(this.href);" class="btn btn-gold" style="padding:10px; font-size:0.85rem;"><i class="fas fa-phone-alt"></i> BOOK ETIOS</a>
                 </div>
             </div>
@@ -367,7 +262,7 @@
                 <div class="fleet-info">
                     <div class="fleet-title">Maruti Ertiga / Rumion</div>
                     <div class="fleet-desc">6/7 Seater Family SUV • Rear AC Controls</div>
-                    <div class="fleet-badge">Rates: ₹18 / KM</div>
+                    <div class="fleet-badge">Rates: ₹23 / KM</div>
                     <a href="tel:+919791918800" onclick="return gtag_report_conversion(this.href);" class="btn btn-gold" style="padding:10px; font-size:0.85rem;"><i class="fas fa-phone-alt"></i> BOOK SUV</a>
                 </div>
             </div>
@@ -377,7 +272,7 @@
                 <div class="fleet-info">
                     <div class="fleet-title">Innova Crysta Premium</div>
                     <div class="fleet-desc">7 Seater Executive MUV • Captain Seats</div>
-                    <div class="fleet-badge">Rates: ₹20 / KM</div>
+                    <div class="fleet-badge">Rates: ₹25 / KM</div>
                     <a href="tel:+919791918800" onclick="return gtag_report_conversion(this.href);" class="btn btn-gold" style="padding:10px; font-size:0.85rem;"><i class="fas fa-phone-alt"></i> BOOK CRYSTA</a>
                 </div>
             </div>
@@ -387,7 +282,7 @@
                 <div class="fleet-info">
                     <div class="fleet-title">Force Urbania Luxury</div>
                     <div class="fleet-desc">13 Seater Group Luxury Tourer • Reclining Seats</div>
-                    <div class="fleet-badge">Rates: ₹40 / KM</div>
+                    <div class="fleet-badge">Rates: ₹45 / KM</div>
                     <a href="tel:+919791918800" onclick="return gtag_report_conversion(this.href);" class="btn btn-gold" style="padding:10px; font-size:0.85rem;"><i class="fas fa-phone-alt"></i> BOOK URBANIA</a>
                 </div>
             </div>
@@ -399,7 +294,7 @@
 <section class="section">
     <div class="container">
         <h2 class="section-title center-title">Verified Customer Reviews</h2>
-        <p class="section-subtitle text-center">Over 50,000+ safe journeys completed across Tamil Nadu & Hill Stations.</p>
+        <p class="section-subtitle text-center">Honest feedback from travelers riding across Coimbatore, Tamil Nadu & Hill Stations.</p>
         
         <div class="testimonial-grid">
             <div class="testimonial-card">

@@ -55,59 +55,6 @@
             <a href="/fleet.html">Our Fleet</a>
             <a href="/blog.html">Blog</a>
             <a href="/contact.html">Contact Us</a>
-
-            <!-- Theme Switcher Widget -->
-            <div class="theme-switcher-widget" id="themeWidget">
-                <button class="theme-widget-toggle" onclick="toggleThemeBar(event)" title="Change Team Color Theme">
-                    <i class="fas fa-palette"></i>
-                    <span id="currentThemeLabel">Crisp Red & White</span>
-                    <i class="fas fa-chevron-down" style="font-size: 0.65rem;"></i>
-                </button>
-                <div class="theme-options-panel" id="themePanel">
-                    <div class="theme-panel-header">
-                        <strong>Choose Team Color Scheme</strong>
-                        <small>Click to preview theme live</small>
-                    </div>
-                    <div class="theme-grid">
-                        <button class="theme-btn" data-set-theme="red-white" onclick="setTheme('red-white')">
-                            <span class="theme-swatch" style="background: linear-gradient(135deg, #dc2626 50%, #ffffff 50%); border: 1px solid #dc2626;"></span>
-                            <div class="theme-btn-info">
-                                <span class="theme-title">1. Crisp Red & White</span>
-                                <span class="theme-desc">Classic Red Taxi Modern</span>
-                            </div>
-                        </button>
-                        <button class="theme-btn" data-set-theme="crimson-dark" onclick="setTheme('crimson-dark')">
-                            <span class="theme-swatch" style="background: linear-gradient(135deg, #ef4444 50%, #0a0a0c 50%); border: 1px solid #ef4444;"></span>
-                            <div class="theme-btn-info">
-                                <span class="theme-title">2. Midnight Crimson</span>
-                                <span class="theme-desc">Obsidian & Bold Red</span>
-                            </div>
-                        </button>
-                        <button class="theme-btn" data-set-theme="taxi-yellow" onclick="setTheme('taxi-yellow')">
-                            <span class="theme-swatch" style="background: linear-gradient(135deg, #facc15 50%, #0b0d10 50%); border: 1px solid #facc15;"></span>
-                            <div class="theme-btn-info">
-                                <span class="theme-title">3. Taxi Yellow</span>
-                                <span class="theme-desc">Obsidian & Cab Yellow</span>
-                            </div>
-                        </button>
-                        <button class="theme-btn" data-set-theme="emerald-gold" onclick="setTheme('emerald-gold')">
-                            <span class="theme-swatch" style="background: linear-gradient(135deg, #10b981 50%, #03140c 50%); border: 1px solid #10b981;"></span>
-                            <div class="theme-btn-info">
-                                <span class="theme-title">4. Nilgiri Emerald</span>
-                                <span class="theme-desc">Hill Station Forest</span>
-                            </div>
-                        </button>
-                        <button class="theme-btn" data-set-theme="sapphire-blue" onclick="setTheme('sapphire-blue')">
-                            <span class="theme-swatch" style="background: linear-gradient(135deg, #38bdf8 50%, #060e20 50%); border: 1px solid #38bdf8;"></span>
-                            <div class="theme-btn-info">
-                                <span class="theme-title">5. Sapphire Blue</span>
-                                <span class="theme-desc">Executive Corporate</span>
-                            </div>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
             <a href="tel:+919791918800" onclick="return gtag_report_conversion(this.href);" class="header-cta-btn"><i class="fas fa-phone-alt"></i> 9791918800</a>
         </nav>
         <button class="mobile-menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
@@ -171,8 +118,8 @@
             <input type="number" id="manualKm" placeholder="e.g. 500 for Chennai, 360 for Bangalore">
             
             <div id="oneway-options" style="display:flex;">
-                <label><input type="radio" name="tripType" value="oneway" checked> One Way Drop</label>
-                <label><input type="radio" name="tripType" value="round"> Round Trip</label>
+                <label><input type="radio" name="tripType" value="oneway" checked> One Way Drop (Min 130 KM)</label>
+                <label><input type="radio" name="tripType" value="round"> Round Trip (Min 250 KM • ₹1/KM Less)</label>
             </div>
 
             <span class="form-label">Your Name</span>
@@ -180,10 +127,10 @@
             
             <span class="form-label">Select Vehicle Fleet Class</span>
             <select id="carSelect">
-                <option value="sedan">Sedan (Dzire/Etios) — ₹14/KM</option>
-                <option value="suv">SUV (Ertiga/Rumion) — ₹18/KM</option>
-                <option value="innova">Innova Crysta Premium — ₹20/KM</option>
-                <option value="urbania">Urbania Luxury (13 Seater) — ₹40/KM</option>
+                <option value="sedan">Sedan (Dzire/Etios) — ₹19/KM (One Way)</option>
+                <option value="suv">SUV (Ertiga/Rumion) — ₹23/KM (One Way)</option>
+                <option value="innova">Innova Crysta Premium — ₹25/KM (One Way)</option>
+                <option value="urbania">Urbania Luxury (13 Seater) — ₹45/KM (One Way)</option>
             </select>
             
             <button class="btn btn-gold" onclick="calculateFare()"><i class="fas fa-calculator"></i> CHECK LOGISTICS FARE</button>
@@ -198,8 +145,8 @@
 <!-- Tariff Table -->
 <section class="section" style="background: rgba(15, 22, 35, 0.4);">
     <div class="container">
-        <h2 class="section-title center-title">Transparent One-Way Drop Tariffs</h2>
-        <p class="section-subtitle text-center">Clear, fixed rate card with zero surprise charges.</p>
+        <h2 class="section-title center-title">Transparent One-Way & Round-Trip Tariffs</h2>
+        <p class="section-subtitle text-center">One-way min coverage: 130 KM | Round-trip min coverage: 250 KM (₹1/KM lesser than one-way).</p>
         
         <div style="overflow-x:auto;">
             <table style="width:100%; border-collapse:collapse; background:var(--bg-card); border-radius:12px; overflow:hidden; border:1px solid var(--border-card); font-size:0.9rem;">
@@ -207,8 +154,8 @@
                     <tr style="background:#111827; color:var(--primary-gold); text-align:left;">
                         <th style="padding:14px;">Vehicle Model</th>
                         <th style="padding:14px;">Seating</th>
-                        <th style="padding:14px;">One-Way Rate</th>
-                        <th style="padding:14px;">Min Distance</th>
+                        <th style="padding:14px;">One-Way (Min 130 KM)</th>
+                        <th style="padding:14px;">Round Trip (Min 250 KM)</th>
                         <th style="padding:14px;">Driver Allowance</th>
                     </tr>
                 </thead>
@@ -216,36 +163,36 @@
                     <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                         <td style="padding:14px; font-weight:700;">Maruti Dzire / Etios</td>
                         <td style="padding:14px;">4 Passengers</td>
-                        <td style="padding:14px; color:var(--primary-gold); font-weight:700;">₹14 / KM</td>
-                        <td style="padding:14px;">130 KM</td>
+                        <td style="padding:14px; color:var(--primary-gold); font-weight:700;">₹19 / KM</td>
+                        <td style="padding:14px; color:var(--primary-green); font-weight:700;">₹18 / KM</td>
                         <td style="padding:14px;">₹400 / day</td>
                     </tr>
                     <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                         <td style="padding:14px; font-weight:700;">Hyundai Aura</td>
                         <td style="padding:14px;">4 Passengers</td>
-                        <td style="padding:14px; color:var(--primary-gold); font-weight:700;">₹14 / KM</td>
-                        <td style="padding:14px;">130 KM</td>
+                        <td style="padding:14px; color:var(--primary-gold); font-weight:700;">₹19 / KM</td>
+                        <td style="padding:14px; color:var(--primary-green); font-weight:700;">₹18 / KM</td>
                         <td style="padding:14px;">₹400 / day</td>
                     </tr>
                     <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                         <td style="padding:14px; font-weight:700;">Maruti Ertiga / Rumion SUV</td>
                         <td style="padding:14px;">6 Passengers</td>
-                        <td style="padding:14px; color:var(--primary-gold); font-weight:700;">₹18 / KM</td>
-                        <td style="padding:14px;">130 KM</td>
+                        <td style="padding:14px; color:var(--primary-gold); font-weight:700;">₹23 / KM</td>
+                        <td style="padding:14px; color:var(--primary-green); font-weight:700;">₹22 / KM</td>
                         <td style="padding:14px;">₹400 / day</td>
                     </tr>
                     <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
                         <td style="padding:14px; font-weight:700;">Toyota Innova Crysta</td>
                         <td style="padding:14px;">7 Passengers</td>
-                        <td style="padding:14px; color:var(--primary-gold); font-weight:700;">₹20 / KM</td>
-                        <td style="padding:14px;">130 KM</td>
+                        <td style="padding:14px; color:var(--primary-gold); font-weight:700;">₹25 / KM</td>
+                        <td style="padding:14px; color:var(--primary-green); font-weight:700;">₹24 / KM</td>
                         <td style="padding:14px;">₹500 / day</td>
                     </tr>
                     <tr>
                         <td style="padding:14px; font-weight:700;">Force Urbania Luxury Van</td>
                         <td style="padding:14px;">13 Passengers</td>
-                        <td style="padding:14px; color:var(--primary-gold); font-weight:700;">₹40 / KM</td>
-                        <td style="padding:14px;">250 KM</td>
+                        <td style="padding:14px; color:var(--primary-gold); font-weight:700;">₹45 / KM</td>
+                        <td style="padding:14px; color:var(--primary-green); font-weight:700;">₹44 / KM</td>
                         <td style="padding:14px;">₹600 / day</td>
                     </tr>
                 </tbody>

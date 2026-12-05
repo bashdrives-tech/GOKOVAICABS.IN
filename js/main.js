@@ -7,10 +7,40 @@ function toggleMenu() {
     if (overlay) overlay.classList.toggle('show');
 }
 
-function setCalcMode(mode) {
-    if (typeof window.currentMode !== 'undefined') {
-        window.currentMode = mode;
+window.currentMode = 'city';
+
+function updateCarSelectOptions(mode) {
+    const carSelect = document.getElementById('carSelect');
+    if (!carSelect) return;
+
+    const tripTypeEl = document.querySelector('input[name="tripType"]:checked');
+    const tripType = tripTypeEl ? tripTypeEl.value : 'oneway';
+
+    if (mode === 'city') {
+        carSelect.options[0].text = "Sedan (Dzire/Etios) — 4 Seater";
+        carSelect.options[1].text = "SUV (Ertiga/Rumion) — 6/7 Seater";
+        carSelect.options[2].text = "Innova Crysta Premium — 7 Seater";
+        carSelect.options[3].text = "Urbania Luxury — 13 Seater";
+    } else if (mode === 'airport') {
+        carSelect.options[0].text = "Sedan (Dzire/Etios) — 4 Seater";
+        carSelect.options[1].text = "SUV (Ertiga/Rumion) — 6/7 Seater";
+        carSelect.options[2].text = "Innova Crysta Premium — 7 Seater";
+        carSelect.options[3].text = "Urbania Luxury — 13 Seater";
+    } else if (tripType === 'round') {
+        carSelect.options[0].text = "Sedan (Dzire/Etios) — ₹18/KM (Round Trip)";
+        carSelect.options[1].text = "SUV (Ertiga/Rumion) — ₹22/KM (Round Trip)";
+        carSelect.options[2].text = "Innova Crysta Premium — ₹24/KM (Round Trip)";
+        carSelect.options[3].text = "Urbania Luxury (13 Seater) — ₹44/KM (Round Trip)";
+    } else {
+        carSelect.options[0].text = "Sedan (Dzire/Etios) — ₹19/KM (One Way)";
+        carSelect.options[1].text = "SUV (Ertiga/Rumion) — ₹23/KM (One Way)";
+        carSelect.options[2].text = "Innova Crysta Premium — ₹25/KM (One Way)";
+        carSelect.options[3].text = "Urbania Luxury (13 Seater) — ₹45/KM (One Way)";
     }
+}
+
+function setCalcMode(mode) {
+    window.currentMode = mode;
     const btns = document.querySelectorAll('.tab-btn');
     btns.forEach(btn => btn.classList.remove('active'));
     
@@ -26,25 +56,14 @@ function setCalcMode(mode) {
     if (extraOpts) extraOpts.style.display = showExtra;
     if (tourContainer) tourContainer.style.display = showTour;
     
-    const carSelect = document.getElementById('carSelect');
-    if (carSelect) {
-        if (mode === 'city') {
-            carSelect.options[0].text = "Sedan (Dzire/Etios)";
-            carSelect.options[1].text = "SUV (Ertiga/Rumion)";
-            carSelect.options[2].text = "Innova Crysta Premium";
-            carSelect.options[3].text = "Urbania Luxury (13 Seater)";
-        } else {
-            carSelect.options[0].text = "Sedan (Dzire/Etios) — ₹14/KM";
-            carSelect.options[1].text = "SUV (Ertiga/Rumion) — ₹18/KM";
-            carSelect.options[2].text = "Innova Crysta Premium — ₹20/KM";
-            carSelect.options[3].text = "Urbania Luxury (13 Seater) — ₹40/KM";
-        }
-    }
+    updateCarSelectOptions(mode);
 
     const fareResult = document.getElementById('fareResult');
     const confirmBtn = document.getElementById('confirmBookingBtn');
+    const matrixContainer = document.getElementById('fareMatrixContainer');
     if (fareResult) fareResult.style.display = 'none';
     if (confirmBtn) confirmBtn.style.display = 'none';
+    if (matrixContainer) matrixContainer.style.display = 'none';
 }
 
 function calculateFare() {
@@ -81,24 +100,25 @@ function calculateFare() {
         let lowerBound = exactFare - 30;
         if (lowerBound < base) lowerBound = base;
         
-        resultHTML += `<span style="color:#d4a017; font-size:1.1rem;">Estimated Fare: ₹${Math.round(lowerBound)} ~ ₹${Math.round(exactFare)}</span><br><small style="font-weight:600; color:#4b5563; font-size:11px; display:block; margin-top:3px;">Approximate local city ride calculation window.</small>`;
+        resultHTML += `<span style="color:var(--primary-gold); font-size:1.1rem;">Estimated Fare: ₹${Math.round(lowerBound)} ~ ₹${Math.round(exactFare)}</span><br><small style="font-weight:600; color:var(--text-grey); font-size:11px; display:block; margin-top:3px;">Approximate local city ride calculation window.</small>`;
     } else if (mode === 'airport') {
         let exactFare = 120 + (oneWayDist * 24);
-        resultHTML += `<span style="color:#d4a017; font-size:1.1rem;">Estimated Fare: ₹${Math.round(exactFare)}</span><br><small style="font-weight:600; color:#4b5563; font-size:11px; display:block; margin-top:3px;">Standard airport terminal drop/pickup fixed baseline.</small>`;
+        resultHTML += `<span style="color:var(--primary-gold); font-size:1.1rem;">Estimated Fare: ₹${Math.round(exactFare)}</span><br><small style="font-weight:600; color:var(--text-grey); font-size:11px; display:block; margin-top:3px;">Standard airport terminal drop/pickup fixed baseline.</small>`;
     } else if (mode === 'oneway') {
-        let ratePerKm = carType === 'suv' ? 18 : carType === 'innova' ? 20 : carType === 'urbania' ? 40 : 14;
+        let ratePerKm = carType === 'suv' ? 23 : carType === 'innova' ? 25 : carType === 'urbania' ? 45 : 19;
         const tripTypeEl = document.querySelector('input[name="tripType"]:checked');
         const tripType = tripTypeEl ? tripTypeEl.value : 'oneway';
         
         if (tripType === 'oneway') {
             let billingDist = oneWayDist < 130 ? 130 : oneWayDist;
             let estimatedPrice = (billingDist * ratePerKm) + 400;
-            resultHTML += `<span style="color:#d4a017; font-size:1.1rem;">Estimated Fare: ₹${Math.round(estimatedPrice)}</span><br><small style="font-weight:600; color:#4b5563; font-size:11px; display:block; margin-top:3px;">One-Way drop applies 130 KM minimum base logic + driver allowance.</small>`;
+            resultHTML += `<span style="color:var(--primary-gold); font-size:1.1rem;">Estimated Fare: ₹${Math.round(estimatedPrice)}</span><br><small style="font-weight:600; color:var(--text-grey); font-size:11px; display:block; margin-top:3px;">One-Way Drop: ${billingDist} KM min coverage × ₹${ratePerKm}/KM + ₹400 driver allowance.</small>`;
         } else {
             let computedRoundDist = oneWayDist * 2;
             let billingDist = computedRoundDist < 250 ? 250 : computedRoundDist;
-            let estimatedPrice = (billingDist * (ratePerKm - 1)) + 400;
-            resultHTML += `<span style="color:#d4a017; font-size:1.1rem;">Estimated Fare: ₹${Math.round(estimatedPrice)}</span><br><small style="font-weight:600; color:#4b5563; font-size:11px; display:block; margin-top:3px;">Round trips process on a 250 KM daily boundary baseline standard.</small>`;
+            let roundRate = ratePerKm - 1;
+            let estimatedPrice = (billingDist * roundRate) + 400;
+            resultHTML += `<span style="color:var(--primary-gold); font-size:1.1rem;">Estimated Fare: ₹${Math.round(estimatedPrice)}</span><br><small style="font-weight:600; color:var(--text-grey); font-size:11px; display:block; margin-top:3px;">Round Trip: ${billingDist} KM min coverage × ₹${roundRate}/KM (₹1/KM off one-way) + ₹400 driver allowance.</small>`;
         }
     }
 
@@ -114,7 +134,8 @@ function calculateFare() {
     const waBtn = document.getElementById('confirmBookingBtn');
     const custName = document.getElementById('custName')?.value || 'Guest';
     const selText = document.getElementById('carSelect')?.options[document.getElementById('carSelect').selectedIndex]?.text || '';
-    const waMsg = `*New Booking Request - Go Kovai Cabs*%0AMode: ${mode}%0AName: ${custName}%0AFrom: ${from}%0ATo: ${to}%0ADistance: ${oneWayDist} KM%0AVehicle: ${selText}`;
+    const tripLabel = mode === 'oneway' ? (document.querySelector('input[name="tripType"]:checked')?.value === 'round' ? 'Round Trip' : 'One Way Drop') : mode;
+    const waMsg = `*New Booking Request - Go Kovai Cabs*%0AMode: ${tripLabel}%0AName: ${custName}%0AFrom: ${from}%0ATo: ${to}%0ADistance: ${oneWayDist} KM%0AVehicle: ${selText}`;
     
     if (waBtn) {
         waBtn.href = `https://wa.me/919791918800?text=${waMsg}`;
@@ -149,16 +170,20 @@ function renderFareMatrix(dist, mode, from, to) {
     if (!matrixContainer) return;
 
     const vehicles = [
-        { key: 'sedan', name: 'Maruti Dzire / Etios', spec: '4 Seater • AC Sedan', rate: 14, badge: 'Popular Sedan' },
-        { key: 'suv', name: 'Ertiga / Rumion SUV', spec: '6/7 Seater • Family SUV', rate: 18, badge: 'Best Value SUV', featured: true },
-        { key: 'innova', name: 'Innova Crysta Luxury', spec: '7 Seater • Executive MUV', rate: 20, badge: 'Luxury Choice' },
-        { key: 'urbania', name: 'Force Urbania Luxury', spec: '13 Seater • Recliner Tourer', rate: 40, badge: 'Group Tourer' }
+        { key: 'sedan', name: 'Maruti Dzire / Etios', spec: '4 Seater • AC Sedan', rate: 19, badge: 'Popular Sedan' },
+        { key: 'suv', name: 'Ertiga / Rumion SUV', spec: '6/7 Seater • Family SUV', rate: 23, badge: 'Best Value SUV', featured: true },
+        { key: 'innova', name: 'Innova Crysta Luxury', spec: '7 Seater • Executive MUV', rate: 25, badge: 'Luxury Choice' },
+        { key: 'urbania', name: 'Force Urbania Luxury', spec: '13 Seater • Recliner Tourer', rate: 45, badge: 'Group Tourer' }
     ];
+
+    const tripTypeEl = document.querySelector('input[name="tripType"]:checked');
+    const tripType = tripTypeEl ? tripTypeEl.value : 'oneway';
 
     let gridHTML = `<div class="fare-matrix-title"><i class="fas fa-car-side text-gold"></i> Live Fare Matrix for ${dist} KM (${from} ➔ ${to})</div><div class="fare-matrix-grid">`;
 
     vehicles.forEach(v => {
         let estPrice = 0;
+        let rateNote = '';
         if (mode === 'city') {
             let base = v.key === 'urbania' ? 250 : v.key === 'innova' ? 150 : v.key === 'suv' ? 100 : 80;
             let r = v.key === 'urbania' ? 60 : v.key === 'innova' ? 48 : v.key === 'suv' ? 40 : 28;
@@ -166,9 +191,16 @@ function renderFareMatrix(dist, mode, from, to) {
         } else if (mode === 'airport') {
             let mult = v.key === 'urbania' ? 45 : v.key === 'innova' ? 32 : v.key === 'suv' ? 28 : 24;
             estPrice = 120 + (dist * mult);
+        } else if (tripType === 'round') {
+            let roundDist = dist * 2;
+            let bDist = roundDist < 250 ? 250 : roundDist;
+            let activeRate = v.rate - 1;
+            estPrice = (bDist * activeRate) + 400;
+            rateNote = ` • ₹${activeRate}/KM (Min 250 KM)`;
         } else {
             let bDist = dist < 130 ? 130 : dist;
             estPrice = (bDist * v.rate) + 400;
+            rateNote = ` • ₹${v.rate}/KM (Min 130 KM)`;
         }
         
         const roundedPrice = Math.round(estPrice);
@@ -179,7 +211,7 @@ function renderFareMatrix(dist, mode, from, to) {
             <div class="matrix-card ${v.featured ? 'featured' : ''}">
                 <span class="matrix-badge">${v.badge}</span>
                 <div class="matrix-car-name">${v.name}</div>
-                <div class="matrix-car-spec">${v.spec}</div>
+                <div class="matrix-car-spec">${v.spec}${rateNote}</div>
                 <div class="matrix-price">₹${roundedPrice}</div>
                 <a href="${waUrl}" target="_blank" onclick="return gtag_report_conversion(this.href);" class="matrix-book-btn">
                     <i class="fab fa-whatsapp"></i> Book ${v.name.split(' ')[0]}
@@ -282,79 +314,27 @@ window.addEventListener('click', function(e) {
     }
 });
 
-/* Color Theme Management Module */
-const THEMES = {
-    'red-white': { name: 'Crisp Red & White', desc: 'Modern Red & White Theme', icon: 'fa-taxi' },
-    'crimson-dark': { name: 'Midnight Crimson', desc: 'Obsidian & Bold Red (Dark)', icon: 'fa-moon' },
-    'taxi-yellow': { name: 'Taxi Yellow', desc: 'Obsidian & Cab Yellow', icon: 'fa-taxi' },
-    'emerald-gold': { name: 'Nilgiri Emerald', desc: 'Hill Station Forest Green', icon: 'fa-leaf' },
-    'sapphire-blue': { name: 'Sapphire Blue', desc: 'Executive Corporate Blue', icon: 'fa-gem' }
-};
-
-function normalizeTheme(themeKey) {
-    if (!themeKey || themeKey === 'clean-light' || themeKey === 'bright-gold') return 'red-white';
-    if (themeKey === 'gold-navy') return 'crimson-dark';
-    return THEMES[themeKey] ? themeKey : 'red-white';
-}
-
-function setTheme(themeKey) {
-    const key = normalizeTheme(themeKey);
-    document.documentElement.setAttribute('data-theme', key);
-    try {
-        localStorage.setItem('gokovai_theme', key);
-    } catch(e) {}
-    updateThemeUI(key);
-}
-
-function updateThemeUI(activeTheme) {
-    const normalized = normalizeTheme(activeTheme);
-    document.querySelectorAll('[data-set-theme]').forEach(btn => {
-        const t = btn.getAttribute('data-set-theme');
-        if (normalizeTheme(t) === normalized) {
-            btn.classList.add('active');
-        } else {
-            btn.classList.remove('active');
-        }
-    });
-    
-    const label = document.getElementById('currentThemeLabel');
-    if (label && THEMES[normalized]) {
-        label.textContent = THEMES[normalized].name;
-    }
-}
-
-function toggleThemeBar(e) {
-    if (e) e.stopPropagation();
-    const panel = document.getElementById('themePanel');
-    if (panel) panel.classList.toggle('show');
-}
-
-// Auto load theme immediately to avoid flash (defaults to Crisp Red & White theme)
+/* Fixed Taxi Yellow Theme */
 (function() {
-    let saved = 'red-white';
+    document.documentElement.setAttribute('data-theme', 'taxi-yellow');
     try {
-        const raw = localStorage.getItem('gokovai_theme');
-        saved = normalizeTheme(raw);
+        localStorage.removeItem('gokovai_theme');
     } catch(e) {}
-    document.documentElement.setAttribute('data-theme', saved);
 })();
 
 document.addEventListener('DOMContentLoaded', function() {
-    let saved = 'red-white';
-    try {
-        const raw = localStorage.getItem('gokovai_theme');
-        saved = normalizeTheme(raw);
-    } catch(e) {}
-    updateThemeUI(saved);
-    
+    document.documentElement.setAttribute('data-theme', 'taxi-yellow');
     // Initialize social proof live booking notifications
     initBookingToastTicker();
-    
-    document.addEventListener('click', function(e) {
-        const widget = document.getElementById('themeWidget');
-        const panel = document.getElementById('themePanel');
-        if (panel && widget && !widget.contains(e.target)) {
-            panel.classList.remove('show');
-        }
+
+    document.querySelectorAll('input[name="tripType"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            updateCarSelectOptions(window.currentMode || 'oneway');
+            const resDiv = document.getElementById('fareResult');
+            const kmInput = document.getElementById('manualKm')?.value;
+            if (resDiv && resDiv.style.display === 'block' && kmInput) {
+                calculateFare();
+            }
+        });
     });
 });
